@@ -3,9 +3,10 @@ uvicorn
 langchain
 langchain-community
 langchain-text-splitters
+langchain-huggingface
 chromadb
 sentence-transformers
 pypdf
 python-multipart
-ollama
-langchain-huggingface
+python-dotenv
+huggingface_hub
