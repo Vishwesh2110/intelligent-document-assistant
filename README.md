@@ -1,11 +1,11 @@
 # 📄 Intelligent Document Assistant
 
-A full-stack RAG (Retrieval-Augmented Generation) chatbot that lets you upload any PDF and ask questions about its content. Built with a React frontend and FastAPI backend, using local LLMs via Ollama — no OpenAI API key needed.
+A full-stack RAG (Retrieval-Augmented Generation) chatbot that lets you upload any PDF and ask questions about its content. Built with a React frontend and FastAPI backend, using HuggingFace's free Inference API — no OpenAI key, no paid services.
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![LangChain](https://img.shields.io/badge/LangChain-000000?style=flat)
-![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-blue)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat&logo=huggingface&logoColor=black)
 
 ## 🚀 Live Demo
 > Coming soon — deploying on Vercel + Render
@@ -25,7 +25,7 @@ User asks a question → question converted to vector
       ↓
 ChromaDB finds top 5 most similar chunks
       ↓
-Ollama (llama3.2:3b) synthesizes a real answer
+HuggingFace Inference API (Llama-3.1-8B-Instruct) synthesizes an answer
       ↓
 React UI displays answer + source pages
 ```
@@ -38,8 +38,8 @@ React UI displays answer + source pages
 | Backend | Python FastAPI |
 | RAG Framework | LangChain |
 | Vector Store | ChromaDB |
-| Embeddings | HuggingFace all-MiniLM-L6-v2 (free, local) |
-| LLM | Ollama llama3.2:3b (free, local) |
+| Embeddings | HuggingFace all-MiniLM-L6-v2 (free) |
+| LLM | HuggingFace Inference API — Llama-3.1-8B-Instruct (free) |
 | PDF Parsing | PyPDF |
 
 ## 📁 Project Structure
@@ -48,7 +48,8 @@ React UI displays answer + source pages
 intelligent-document-assistant/
 ├── backend/
 │   ├── main.py              # FastAPI app — upload, embed, query
-│   └── requirements.txt     # Python dependencies
+│   ├── requirements.txt     # Python dependencies
+│   └── .env                 # HF_TOKEN (not committed to git)
 ├── frontend/
 │   ├── src/
 │   │   └── App.jsx          # React UI — upload + chat interface
@@ -62,7 +63,7 @@ intelligent-document-assistant/
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
-- Ollama installed and running (https://ollama.com)
+- A free HuggingFace account and access token (https://huggingface.co/settings/tokens)
 
 ### 1. Clone the repo
 ```bash
@@ -76,12 +77,11 @@ python3.11 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Pull the LLM (one-time download ~2GB)
-```bash
-ollama pull llama3.2:3b
+### 3. Set up your HuggingFace token
+Create a file at backend/.env with the following content:
 ```
-
-Make sure the Ollama app is running — you should see a llama 🦙 icon in your menu bar (top right of screen). It runs silently in the background, no terminal needed for it.
+HF_TOKEN=hf_your_token_here
+```
 
 ### 4. Running the app (requires 2 terminals open simultaneously)
 
@@ -118,19 +118,18 @@ Visit http://localhost:5173 in your browser.
 > Every time you want to run the project, you need both terminals running at the same time.
 
 ## 💡 Usage
-1. Make sure Ollama is running (llama icon in menu bar)
-2. Start both terminals as shown above
-3. Go to http://localhost:5173
-4. Click **Choose file** and select any PDF
-5. Click **Upload** and wait for the processing confirmation
-6. Type a specific question in the chat box and press Enter or click Ask
-7. The assistant answers using only the document's content, with source page numbers
+1. Start both terminals as shown above
+2. Go to http://localhost:5173
+3. Click Choose file and select any PDF
+4. Click Upload and wait for the processing confirmation
+5. Type a specific question in the chat box and press Enter or click Ask
+6. The assistant answers using only the document's content, with source page numbers
 
 ## 🎯 Key Features
 - 100% free — no OpenAI or paid API keys needed
-- Local LLM — all processing happens on your machine, no data leaves your device
 - Source attribution — every answer shows which page it came from
 - Any PDF — works with resumes, research papers, textbooks, reports
+- Cloud-deployable — no local GPU or heavy compute required
 
 ## 👤 Author
 **Vishwesh** — 3rd year CSE student at SVPCET, Nagpur
